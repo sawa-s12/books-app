@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://tymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>ユーザー登録</title>
+</head>
+<body>
+ <h1>ユーザー新規登録</h1>
+ 
+ <div th:if="${errorMessage}" style="color: red; margin-bottom: 10px;">
+	<p th:text="${errorMessage}"></p>
+ </div>
+ 
+ <form th:action="@{/register}" method="post">
+	<div>
+		<label for="username">ユーザー名</label>
+		<input type="text" id="username" name="username" required>
+	</div>
+	<div style="margin-top: 10px;">
+		<label for="password">パスワード</label>
+		<input for="password" id="password" name="password" required></input>
+	</div>
+	<div style="margin-top: 15px;">
+		<button type="submit">登録</button>
+	</div>
+ </form>
+ 
+ <p style="margin-top: 20px;">
+	<a th:href="@{/login}">ログイン画面へ</a>
+ </p>
+</body>
+</html>

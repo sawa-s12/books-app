@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thyemeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>ユーザー管理一覧</title>
+</head>
+<body>
+	<h1>ユーザー管理一覧（管理者専用）</h1>
+	<table border="1">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>ユーザー名</th>
+				<th>権限</th>
+				<th>操作</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="user : ${users}">
+				<td th:text="${user.id}"></td>
+				<td th:text="${user.username}"></td>
+				<td th:text="${user.role}"></td>
+				<td>
+					<a th:href="@{/admin/users/edit/{id}(id=${user.id})}">編集</a>
+					<!--ログイン中の自分は削除ボタンを出さない -->
+					<form th:if="${user.username != #authentication.name}"
+						  th:action="@{/admin/users/delete/{id}(id=${user.id})"
+						  method="post" style="display:inline;"
+						  onsubmit="return confirm('本当に削除しますか？')">
+					  <button type="submit">削除</button>
+					  </form>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<br>
+	<a th:href="@{/books}">トップへ戻る</a>
+
+</body>
+</html>

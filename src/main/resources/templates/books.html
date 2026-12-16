@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>書籍管理</title>
+</head>
+<body>
+	<!--管理者のみに表示-->
+	<div sec:authorize="hasRole('ADMIN')">
+		<p>
+			<a th:href="@{/admin/users}">ユーザー管理一覧</a>
+				</p>
+	</div>
+	
+	<hr>
+	
+	<!--書籍新規登録-->
+	<h2>新規書籍登録</h2>
+	<form th:action="@{/books/add}" method="post">
+		<div>
+			<label>書名:</label>
+			<input type="text" name="title" required>
+		</div>
+		<div>
+		<label>著者</label>
+		<input type="text" name="author" required>
+		</div>
+		<br>
+		<button type="submit">登録する</button>
+	</form>
+	
+	<hr>
+	
+	<h2>登録書籍一覧</h2>
+	<table border="1">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>書名</th>
+				<th>著者</th>
+				<th>操作</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="book : ${books}">
+				<td th:text="${book.id}"></td>
+				<td th:text="${book.title}"></td>
+				<td th:text="${book.author}"></td>
+				<td>
+					<form th:action="@{/books/delete/{id}(id=${book.id})}" method="post"
+					onsubmit="return confirm('この書籍を削除しますか？')">
+				<button type=submit>削除</button>
+			</form>
+		</td>
+			</tr>
+		</tbody>
+	</table>
+	
+	<br>
+	
+	<!--ログアウト-->
+	<form th:action="@{/logout}" method="post">
+		<button tupe="submit">ログアウト</button>
+	</form>
+</body>
+</html>

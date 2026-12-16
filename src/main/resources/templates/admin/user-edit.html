@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>ユーザー編集</title>
+</head>
+<body>
+	<h1>ユーザー情報の編集</h1>
+	<form th:action="@{/admin/users/update/{id}(id=${user.id})}" method="post">
+		<div>
+			<label>ユーザー名</label>
+			<input type="text" name="username" th:value="${user.username}" required>
+		</div>
+		<div>
+			<label>権限</label>
+			<select name="role">
+				<option value="ROLE_USER" th:selected="${user.role == 'ROLE_USER'">一般ユーザー</option>
+				<option value="ROLE_ADMIN" th:selected="${uer,role == 'ROLE_ADMIN'">管理者</option>
+			</select>
+		</div>
+		<div>
+			<label>新しいパスワード（変更しない場合空欄）</label>
+			<input type="password" name="password">
+		</div>
+		<br>
+		<bottun type="submit">更新する</bottun>
+		<a th:href="@{/admin/users}">キャンセル</a>
+	</form>
+</body>
+</html>
